@@ -210,26 +210,6 @@ export const membersData: MemberBusiness[] = [
     imagePosition: '50% 18%',
   },
   {
-    id: 'member-vishal-enterprises',
-    slug: 'vishal-enterprises',
-    businessName: 'Vishal Enterprises',
-    memberName: 'Vishal Singh',
-    category: 'Stationery & E-Mitra Services',
-    description:
-      'Vishal Enterprises offers stationery products and digital services, including PAN card applications, passport services, exam forms, and other E-Mitra-related services.',
-    services: [
-      'Stationery',
-      'PAN Card Services',
-      'Passport Applications',
-      'Exam Forms',
-      'Digital Services',
-      'E-Mitra Services',
-    ],
-    address: '1 CH 1, BL Tower, Mandawa Mod, Housing Board, Jhunjhunu',
-    location: 'Jhunjhunu, Rajasthan',
-    phoneNumbers: [{ number: '9694741096', whatsapp: true }],
-  },
-  {
     id: 'member-bachpan-hospital',
     slug: 'bachpan-hospital',
     businessName: 'Bachpan Hospital',
@@ -241,6 +221,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Indraj Heights, Gudha Mode, Road No. 3, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '8385085655', whatsapp: true }],
+    image: '/images/DrNarendraJangir(BachpanHospital).jpeg',
+    imagePosition: '50% 22%',
   },
   {
     id: 'member-shri-shyam-enterprises',
@@ -295,6 +277,7 @@ export const membersData: MemberBusiness[] = [
     id: 'member-jamway-fincorp',
     slug: 'jamway-fincorp',
     businessName: 'Jamway Fincorp',
+    memberName: 'Rakesh Jangir',
     category: 'Financial Services & Advisory',
     description:
       'Jamway Fincorp provides financial planning, advisory, and compliance services for individuals and businesses.',
@@ -307,6 +290,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '9782720180', whatsapp: true }],
+    image: '/images/RakeshJangir(JamwayFincorp).jpeg',
+    imagePosition: '50% 16%',
   },
   {
     id: 'member-vinayak-prints',
@@ -327,6 +312,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Sharda Complex, Mandawa Mod, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '7597754985', whatsapp: true }],
+    image: '/images/SandeepKumar(VinayakPrints).png',
+    imagePosition: '50% 14%',
   },
   {
     id: 'member-surya-trading-company',
@@ -347,6 +334,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Road No. 3, Near Skyline Hospital, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '7742379700', whatsapp: true }],
+    image: '/images/VinayShekhawat(SuryaTradingCompany).jpeg',
+    imagePosition: '50% 10%',
   },
   {
     id: 'member-hanu-insurance-broking',
@@ -365,6 +354,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '6399935393', whatsapp: true }],
+    image: '/images/SachinKhedar(HanuInsuranceBroking).jpeg',
+    imagePosition: '50% 26%',
   },
   {
     id: 'member-shri-govindam',
@@ -390,6 +381,8 @@ export const membersData: MemberBusiness[] = [
       { label: 'Aman Rungta', number: '9509801657', whatsapp: true },
       { label: 'Rajat Rungta', number: '8824353036', whatsapp: true },
     ],
+    image: '/images/AmanRungta(ShriGovindam).jpeg',
+    imagePosition: '50% 14%',
   },
   {
     id: 'member-smb-and-sons',
@@ -411,6 +404,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Jhunjhunu, Rajasthan',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '8107251503', whatsapp: true }],
+    image: '/images/ManishSaini(SMB&Sons).jpeg',
+    imagePosition: '50% 22%',
   },
   {
     id: 'member-tylofast',
@@ -427,6 +422,8 @@ export const membersData: MemberBusiness[] = [
       'Stone Installation Solutions',
     ],
     phoneNumbers: [],
+    image: '/images/RavindraSingh(Tylofast).jpeg',
+    imagePosition: '50% 34%',
   },
   {
     id: 'member-saran-dental-hospital',
@@ -497,6 +494,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Opposite Jamuna Resort, Bagar Road, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '8005652755', whatsapp: true }],
+    image: '/images/DineshKumarSaini(BhavyaEnterprises).jpeg',
+    imagePosition: '50% 34%',
   },
   {
     id: 'member-dr-pachar-skin-clinic',
@@ -521,6 +520,8 @@ export const membersData: MemberBusiness[] = [
     address: 'B-159, Indira Nagar, Mandawa Mode, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '7627058990', whatsapp: true }],
+    image: '/images/DrSandeepPachar(PacharSkinClinic).png',
+    imagePosition: '50% 18%',
   },
   {
     id: 'member-keshav-eye-hospital',
