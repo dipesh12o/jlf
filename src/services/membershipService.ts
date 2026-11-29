@@ -1,3 +1,5 @@
+export const JLF_WHATSAPP_NUMBER = '917891297173';
+
 export interface MembershipApplicationPayload {
   fullName: string;
   mobileNumber: string;
@@ -18,26 +20,32 @@ export interface MembershipApplicationPayload {
 }
 
 export interface MembershipSubmissionResult {
-  mode: 'api' | 'unconfigured';
+  mode: 'api' | 'whatsapp';
   referenceId: string;
-  formattedSummary: string;
+  whatsappMessage: string;
+  whatsappUrl: string;
 }
 
-function buildApplicationSummary(payload: MembershipApplicationPayload): string {
-  const lines = [
-    'JLF — JHUNJHUNU LEADERS FORUM MEMBERSHIP APPLICATION',
-    '--------------------------------------------------',
+export function buildWhatsAppApplicationMessage(
+  payload: MembershipApplicationPayload
+): string {
+  const lines: string[] = [
+    '*NEW JLF MEMBERSHIP APPLICATION*',
+    '',
+    '*Applicant Details*',
     `Full Name: ${payload.fullName.trim()}`,
     `Mobile Number: ${payload.mobileNumber.trim()}`,
-    `Email Address: ${payload.email.trim()}`,
+    `Email: ${payload.email.trim()}`,
+    '',
+    '*Business Details*',
     `Business Name: ${payload.businessName.trim()}`,
-    `Category / Industry: ${payload.businessCategory.trim()}`,
+    `Business Category: ${payload.businessCategory.trim()}`,
     `Business Age: ${payload.businessAge}`,
-    `Office / Business Address: ${payload.officeAddress.trim()}`,
+    `Business Address: ${payload.officeAddress.trim()}`,
   ];
 
   if (payload.businessRegistrationNumber.trim()) {
-    lines.push(`Registration Number: ${payload.businessRegistrationNumber.trim()}`);
+    lines.push(`Business Registration Number: ${payload.businessRegistrationNumber.trim()}`);
   }
   if (payload.websiteUrl.trim()) {
     lines.push(`Website: ${payload.websiteUrl.trim()}`);
@@ -49,31 +57,41 @@ function buildApplicationSummary(payload: MembershipApplicationPayload): string 
     lines.push(`Business Description: ${payload.businessDescription.trim()}`);
   }
   if (payload.businessLogoName) {
-    lines.push(`Logo File Selected: ${payload.businessLogoName}`);
+    lines.push(`Business Logo Selected: ${payload.businessLogoName} (please attach in chat if needed)`);
   }
-  if (payload.dateOfBirth) {
-    lines.push(`Date of Birth: ${payload.dateOfBirth}`);
-  }
+
+  lines.push('');
+  lines.push('*Personal Details*');
+  lines.push(`Date of Birth: ${payload.dateOfBirth || 'Not provided'}`);
   if (payload.anniversary) {
     lines.push(`Anniversary: ${payload.anniversary}`);
   }
-  lines.push(`Member of Another Referral Group: ${payload.otherNetworkingGroup}`);
+
+  lines.push('');
+  lines.push('*Networking Details*');
+  lines.push(`Member of another referral-based group: ${payload.otherNetworkingGroup}`);
+  lines.push('');
+  lines.push('*Application Submitted Through*');
+  lines.push('JLF Website Membership Form');
 
   return lines.join('\n');
 }
 
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${JLF_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 /**
- * Prepares and submits a JLF membership application.
- * When VITE_MEMBERSHIP_ENDPOINT is configured, posts JSON to the backend.
- * When no backend endpoint is configured, validates and formats the application
- * honestly without pretending it has been stored on a server.
+ * Prepares a JLF membership application for WhatsApp Click-to-Chat submission.
+ * If VITE_MEMBERSHIP_ENDPOINT is configured, also posts JSON to the backend.
  */
 export async function submitMembershipApplication(
   payload: MembershipApplicationPayload
 ): Promise<MembershipSubmissionResult> {
   const endpoint = import.meta.env.VITE_MEMBERSHIP_ENDPOINT as string | undefined;
   const referenceId = `JLF-APP-${Date.now().toString().slice(-6)}`;
-  const formattedSummary = buildApplicationSummary(payload);
+  const whatsappMessage = buildWhatsAppApplicationMessage(payload);
+  const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
 
   if (endpoint) {
     const response = await fetch(endpoint, {
@@ -98,13 +116,15 @@ export async function submitMembershipApplication(
     return {
       mode: 'api',
       referenceId,
-      formattedSummary,
+      whatsappMessage,
+      whatsappUrl,
     };
   }
 
   return {
-    mode: 'unconfigured',
+    mode: 'whatsapp',
     referenceId,
-    formattedSummary,
+    whatsappMessage,
+    whatsappUrl,
   };
 }

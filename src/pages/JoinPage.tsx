@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   Check,
-  CheckCircle2,
   Copy,
-  Info,
+  ExternalLink,
   Loader2,
+  MessageCircle,
   Upload,
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -159,6 +159,8 @@ export function JoinPage() {
       const response = await submitMembershipApplication(form);
       setResult(response);
       setStatus('done');
+      // Open WhatsApp with the pre-filled application message (without clearing form state)
+      window.open(response.whatsappUrl, '_blank', 'noopener,noreferrer');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setStatus('error');
@@ -173,7 +175,7 @@ export function JoinPage() {
   const handleCopySummary = async () => {
     if (!result) return;
     try {
-      await navigator.clipboard.writeText(result.formattedSummary);
+      await navigator.clipboard.writeText(result.whatsappMessage);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -213,45 +215,49 @@ export function JoinPage() {
       <div className="mx-auto mt-10 max-w-4xl px-4 sm:px-6 lg:px-8">
         {status === 'done' && result ? (
           <div className="border border-[#E2DDD3] bg-white p-7 shadow-sm sm:p-10">
-            {result.mode === 'api' ? (
-              <>
-                <div className="flex h-12 w-12 items-center justify-center bg-[#1B3B36] text-[#FAF8F4]">
-                  <CheckCircle2 className="h-6 w-6" />
-                </div>
-                <h2 className="mt-5 font-serif text-2xl font-semibold text-[#14191F] sm:text-3xl">
-                  Application Submitted
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#525B66]">
-                  Your membership application has been sent to Jhunjhunu Leaders Forum for review.
-                </p>
-              </>
-            ) : (
-              <>
-                <div className="flex h-12 w-12 items-center justify-center border border-[#B8862D] bg-[#F2EFE9] text-[#8A631E]">
-                  <Info className="h-6 w-6" />
-                </div>
-                <h2 className="mt-5 font-serif text-2xl font-semibold text-[#14191F] sm:text-3xl">
-                  Application Validated — Server Storage Not Connected
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#525B66]">
-                  All required fields have been validated and formatted below. Because an online
-                  application backend is not yet connected to this website, your form has{' '}
-                  <strong className="font-semibold text-[#14191F]">
-                    not been automatically transmitted or stored
-                  </strong>{' '}
-                  on a JLF server.
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#525B66]">
-                  Please copy your formatted application summary below and share it with the JLF
-                  team via the Contact Us page or directly with JLF leadership.
-                </p>
-              </>
-            )}
+            <div className="flex h-12 w-12 items-center justify-center bg-[#1B3B36] text-[#FAF8F4]">
+              <MessageCircle className="h-6 w-6" />
+            </div>
+            <h2 className="mt-5 font-serif text-2xl font-semibold text-[#14191F] sm:text-3xl">
+              Your Application Is Ready to Submit on WhatsApp
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#525B66]">
+              Your application is ready to submit on WhatsApp. Please send the pre-filled message
+              to complete your application.
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-[#525B66]">
+              Recipient: <strong className="text-[#14191F]">+91 7891297173 (JLF)</strong> · If
+              WhatsApp did not open automatically, click the button below.
+            </p>
 
-            <div className="mt-6 border border-[#E2DDD3] bg-[#FAF8F4] p-5">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
+              <a
+                href={result.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-[#1B3B36] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF8F4] transition-colors hover:bg-[#14191F]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Open WhatsApp &amp; Send Message</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setStatus('idle');
+                  setResult(null);
+                }}
+                className="inline-flex items-center justify-center border border-[#14191F]/30 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#14191F] transition-colors hover:border-[#B8862D]"
+              >
+                Edit Application
+              </button>
+            </div>
+
+            <div className="mt-7 border border-[#E2DDD3] bg-[#FAF8F4] p-5">
               <div className="flex items-center justify-between gap-3 border-b border-[#E2DDD3] pb-3">
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8A631E]">
-                  Application Summary ({result.referenceId})
+                  Pre-Filled WhatsApp Message ({result.referenceId})
                 </span>
                 <button
                   type="button"
@@ -266,35 +272,14 @@ export function JoinPage() {
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5" />
-                      <span>Copy Summary</span>
+                      <span>Copy Message</span>
                     </>
                   )}
                 </button>
               </div>
               <pre className="mt-3 overflow-x-auto whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#14191F]">
-                {result.formattedSummary}
+                {result.whatsappMessage}
               </pre>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center bg-[#14191F] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF8F4] transition-colors hover:bg-[#1B3B36]"
-              >
-                Contact JLF Team
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setStatus('idle');
-                  setResult(null);
-                  setForm(initialPayload);
-                  setLogoFileSize('');
-                }}
-                className="inline-flex items-center justify-center border border-[#14191F]/30 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#14191F] transition-colors hover:border-[#B8862D]"
-              >
-                Edit / Start New Form
-              </button>
             </div>
           </div>
         ) : (
