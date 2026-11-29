@@ -19,6 +19,7 @@ export function FounderCard({ founder, editorial = false }: FounderCardProps) {
             src={founder.image}
             alt={`${founder.name} — ${founder.designation}`}
             loading="lazy"
+            style={founder.imagePosition ? { objectPosition: founder.imagePosition } : undefined}
             className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (

@@ -7,6 +7,7 @@ export interface FounderProfile {
   designation: string;
   roleType: 'Founder' | 'Co-Founder';
   image?: string;
+  imagePosition?: string;
   bio?: string;
   associatedBusinessId: string;
   leadershipMessage?: string;
@@ -19,6 +20,8 @@ export const foundersData: FounderProfile[] = [
     initials: 'PJ',
     designation: 'Founder — Jhunjhunu Leaders Forum',
     roleType: 'Founder',
+    image: '/images/PraveenJanu(Founder).jpeg',
+    imagePosition: '50% 8%',
     associatedBusinessId: 'member-dhobilite',
   },
   {
@@ -27,6 +30,8 @@ export const foundersData: FounderProfile[] = [
     initials: 'AJ',
     designation: 'Co-Founder — Jhunjhunu Leaders Forum',
     roleType: 'Co-Founder',
+    image: '/images/Ajayjangir(Co-founder).jpeg',
+    imagePosition: '50% 22%',
     associatedBusinessId: 'member-shri-navrang-jewellers',
   },
   {
@@ -35,6 +40,8 @@ export const foundersData: FounderProfile[] = [
     initials: 'HJ',
     designation: 'Co-Founder — Jhunjhunu Leaders Forum',
     roleType: 'Co-Founder',
+    image: '/images/HemantJangir(Co-Founder).jpeg',
+    imagePosition: '50% 20%',
     associatedBusinessId: 'member-the-car-bath',
   },
 ];

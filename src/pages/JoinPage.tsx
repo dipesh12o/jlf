@@ -740,7 +740,10 @@ export function JoinPage() {
               <p className="mt-5 border-l-2 border-[#B8862D] bg-[#FAF8F4] p-4 text-sm leading-relaxed text-[#525B66]">
                 By submitting this application, you express your interest in becoming a member of
                 Jhunjhunu Leaders Forum. Your application will be reviewed by the JLF team, who may
-                contact you for further information or discussion.
+                contact you for further information or discussion.{' '}
+                <Link to="/rules" className="font-semibold text-[#8A631E] underline">
+                  Read JLF Rules &amp; Regulations
+                </Link>
               </p>
 
               <label className="mt-5 flex cursor-pointer items-start gap-3">

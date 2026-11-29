@@ -86,7 +86,8 @@ export function MemberDetailPage() {
                   <img
                     src={member.image}
                     alt={member.businessName}
-                    className="aspect-[16/11] w-full object-cover"
+                    style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
+                    className="aspect-[4/3] w-full object-cover object-top"
                   />
                 </div>
               ) : (

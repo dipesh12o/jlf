@@ -67,6 +67,11 @@ export function Footer() {
                     Networking
                   </Link>
                 </li>
+                <li>
+                  <Link to="/rules" className="transition-colors hover:text-[#FAF8F4]">
+                    Rules &amp; Regulations
+                  </Link>
+                </li>
               </ul>
             </div>
 

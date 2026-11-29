@@ -10,6 +10,7 @@ import { MembersPage } from './pages/MembersPage';
 import { MemberDetailPage } from './pages/MemberDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { JoinPage } from './pages/JoinPage';
+import { RulesPage } from './pages/RulesPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -57,6 +58,7 @@ export function App() {
             <Route path="/members/:slug" element={<MemberDetailPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/join" element={<JoinPage />} />
+            <Route path="/rules" element={<RulesPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

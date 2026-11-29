@@ -25,6 +25,7 @@ export interface MemberBusiness {
   website?: string;
   logo?: string;
   image?: string;
+  imagePosition?: string;
   featured?: boolean;
 }
 
@@ -162,6 +163,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Ward No. 24, Near Nobel Ayurvedic Hospital, Golai Mod, Road No. 03, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '8233922017', whatsapp: true }],
+    image: '/images/Vipinpareek(RvEnterprises).jpeg',
+    imagePosition: '50% 18%',
   },
   {
     id: 'member-virasat-interior',
@@ -184,6 +187,8 @@ export const membersData: MemberBusiness[] = [
     ],
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '9950508356', whatsapp: true }],
+    image: '/images/AshishJangid(VirasatInterior).jpeg',
+    imagePosition: '50% 28%',
   },
   {
     id: 'member-shree-the-interior-fantasy',
@@ -252,6 +257,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Opposite Jamuna Resort, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '9352224010', whatsapp: true }],
+    image: '/images/NaveenSaini(ShriShyamEnterprises).jpeg',
+    imagePosition: '50% 15%',
   },
   {
     id: 'member-bharat-light-house',
@@ -432,6 +439,7 @@ export const membersData: MemberBusiness[] = [
     address: 'Bachpan Hospital Ke Niche, Gudha Mod, Road No. 3, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '9784711722', whatsapp: true }],
+    image: '/images/DrToniSaran(SaranDentalHospital).jpeg',
   },
   {
     id: 'member-antriksh-photography',
@@ -523,6 +531,7 @@ export const membersData: MemberBusiness[] = [
     address: 'Dudi Tower, Near Mandawa Mod, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '9509314311', whatsapp: true }],
+    image: '/images/DrKalpitJangid.jpeg',
   },
   {
     id: 'member-parul-computers',
@@ -544,6 +553,7 @@ export const membersData: MemberBusiness[] = [
     address: 'Shop No. 19 & 22, Bombay Complex, Station Road, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '9782454763', whatsapp: true }],
+    image: '/images/MayankJangid(ParulComputers).jpeg',
   },
   {
     id: 'member-rakinfohub',
@@ -568,6 +578,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Jaipur, Rajasthan',
     location: 'Jaipur, Rajasthan',
     phoneNumbers: [{ number: '9610221313', whatsapp: true }],
+    image: '/images/kapilJhajharia(RakInfoHub).jpeg',
+    imagePosition: '50% 22%',
   },
   {
     id: 'member-saurabh-agencies',
@@ -644,6 +656,8 @@ export const membersData: MemberBusiness[] = [
       { number: '6376386050', whatsapp: true },
       { number: '7821023510', whatsapp: true },
     ],
+    image: '/images/RavikantVerma(RkNutrition).jpeg',
+    imagePosition: '50% 4%',
   },
   {
     id: 'member-jiya-creations',
@@ -669,6 +683,7 @@ export const membersData: MemberBusiness[] = [
       { label: 'Ravindra Singh', number: '8769225300', whatsapp: true },
       { label: 'Mrs. Sangita', number: '9116906935', whatsapp: true },
     ],
+    image: '/images/RavindraSingh(JiyaCreations).jpeg',
   },
 ];
 
