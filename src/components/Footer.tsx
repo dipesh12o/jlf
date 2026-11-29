@@ -59,12 +59,12 @@ export function Footer() {
                 </li>
                 <li>
                   <Link to="/founders" className="transition-colors hover:text-[#FAF8F4]">
-                    Our Founders
+                    Our Leadership
                   </Link>
                 </li>
                 <li>
-                  <Link to="/core-team" className="transition-colors hover:text-[#FAF8F4]">
-                    Core Team
+                  <Link to="/#networking" className="transition-colors hover:text-[#FAF8F4]">
+                    Networking
                   </Link>
                 </li>
               </ul>

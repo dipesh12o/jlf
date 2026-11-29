@@ -4,7 +4,6 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { FoundersPage } from './pages/FoundersPage';
-import { CoreTeamPage } from './pages/CoreTeamPage';
 import { NetworkingTipsPage } from './pages/NetworkingTipsPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { MembersPage } from './pages/MembersPage';
@@ -52,7 +51,6 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/founders" element={<FoundersPage />} />
-            <Route path="/core-team" element={<CoreTeamPage />} />
             <Route path="/networking-tips" element={<NetworkingTipsPage />} />
             <Route path="/networking-tips/:slug" element={<ArticleDetailPage />} />
             <Route path="/members" element={<MembersPage />} />

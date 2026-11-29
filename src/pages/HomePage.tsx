@@ -18,65 +18,54 @@ import {
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { foundersData } from '../data/founders';
-import { membersData } from '../data/members';
 import { networkingArticles } from '../data/articles';
 import { HeroSlider } from '../components/HeroSlider';
 import { FloatingActions } from '../components/FloatingActions';
 import { Reveal } from '../components/Reveal';
 import { StatCounter } from '../components/StatCounter';
 import { FounderCard } from '../components/FounderCard';
-import { MemberCard } from '../components/MemberCard';
-import { ArticleCard } from '../components/ArticleCard';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { CtaSection } from '../components/CtaSection';
 
 const whyJlfBenefits = [
   {
-    title: 'Meaningful Business Networking',
-    description:
-      'Build authentic, long-term peer relationships with committed business owners across Jhunjhunu.',
+    title: 'Meaningful Networking',
+    description: 'Authentic peer relationships across Jhunjhunu.',
     icon: Network,
   },
   {
     title: 'Business Referrals',
-    description:
-      'Exchange trusted, high-intent word-of-mouth referrals backed by personal familiarity and accountability.',
+    description: 'Trusted word-of-mouth opportunities.',
     icon: Share2,
   },
   {
-    title: 'Collaboration Opportunities',
-    description:
-      'Discover complementary ventures and co-create value with entrepreneurs from non-competing sectors.',
+    title: 'Collaboration',
+    description: 'Cross-industry partnerships that add value.',
     icon: Handshake,
   },
   {
     title: 'Local Brand Promotion',
-    description:
-      'Amplify Jhunjhunu-based brands and keep commerce, talent, and trust thriving within the local economy.',
+    description: 'Stronger visibility for local enterprises.',
     icon: Megaphone,
   },
   {
     title: 'Knowledge Sharing',
-    description:
-      'Learn practical operational, financial, and leadership insights from fellow business owners.',
+    description: 'Practical insights from fellow leaders.',
     icon: BookOpen,
   },
   {
     title: 'Entrepreneurial Support',
-    description:
-      'Navigate business challenges with a dependable circle of peers who understand local market realities.',
+    description: 'Dependable peer guidance when it matters.',
     icon: ShieldCheck,
   },
   {
     title: 'Relationship Building',
-    description:
-      'Move beyond transactional introductions to relationships grounded in mutual respect and reliability.',
+    description: 'Long-term connections built on trust.',
     icon: HeartHandshake,
   },
   {
     title: 'Collective Growth',
-    description:
-      'Raise service standards together so every member business—and Jhunjhunu as a whole—advances.',
+    description: 'Advancing Jhunjhunu’s business community together.',
     icon: TrendingUp,
   },
 ];
@@ -124,17 +113,31 @@ export function HomePage() {
       if (el) {
         setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 60);
       }
-    } else if (location.hash === '#one-to-one') {
-      const el = document.getElementById('one-to-one');
+    } else if (location.hash === '#networking' || location.hash === '#one-to-one') {
+      const el = document.getElementById('networking');
       if (el) {
         setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 60);
       }
     }
   }, [location.hash]);
 
-  const featuredMembers = membersData.filter((m) => m.featured);
-  const communityPreview = membersData.slice(0, 6);
-  const previewArticles = networkingArticles.filter((a) => a.featuredOnHome).slice(0, 6);
+  const minimalTips = [
+    {
+      slug: networkingArticles[0].slug,
+      title: 'Introduce Your Business Clearly',
+      line: 'Lead with the problem you solve and one clear referral request.',
+    },
+    {
+      slug: networkingArticles[1].slug,
+      title: 'Build Relationships Before Selling',
+      line: 'Invest in genuine one-on-one conversations and consistent follow-through.',
+    },
+    {
+      slug: networkingArticles[2].slug,
+      title: 'Give Warm, Context-Rich Referrals',
+      line: 'Connect prospects with mutual consent so both sides start with trust.',
+    },
+  ];
 
   return (
     <div>
@@ -368,77 +371,48 @@ export function HomePage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* SECTION 6 — OUR BUSINESS COMMUNITY */}
-      <section className="border-b border-[#E2DDD3] bg-[#F2EFE9] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A631E]">
-                  Our Business Community
-                </span>
-                <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#14191F] sm:text-4xl">
-                  Local Businesses. Shared Success.
-                </h2>
-                <p className="mt-3 text-base text-[#525B66]">
-                  Discover the businesses, brands, and entrepreneurs that make up the Jhunjhunu
-                  Leaders Forum community.
-                </p>
-              </div>
+          <Reveal delayMs={120}>
+            <div className="mt-12 flex justify-center">
               <Link
                 to="/members"
-                className="inline-flex items-center gap-2 bg-[#14191F] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF8F4] transition-colors hover:bg-[#1B3B36]"
+                className="inline-flex items-center justify-center gap-2 bg-[#14191F] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F4] transition-colors hover:bg-[#1B3B36]"
               >
-                <span>Explore All Members</span>
+                <span>Explore Member Directory</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </Reveal>
-
-          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {communityPreview.map((member, idx) => (
-              <Reveal key={member.id} delayMs={idx * 70}>
-                <MemberCard member={member} />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
       {/* SECTION 7 — WHY JLF? */}
-      <section className="border-b border-[#E2DDD3] bg-[#FAF8F4] py-20 sm:py-24">
+      <section className="border-b border-[#E2DDD3] bg-[#F2EFE9] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="max-w-2xl">
+            <div className="max-w-xl">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A631E]">
                 Member Value
               </span>
-              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#14191F] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#14191F] sm:text-4xl">
                 Why JLF?
               </h2>
-              <p className="mt-3 text-base text-[#525B66]">
-                Every aspect of Jhunjhunu Leaders Forum is structured around practical, long-term
-                value for local business owners.
-              </p>
             </div>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 border-l border-t border-[#E2DDD3] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 border-l border-t border-[#E2DDD3] sm:grid-cols-2 lg:grid-cols-4">
             {whyJlfBenefits.map((benefit, idx) => {
               const Icon = benefit.icon;
               return (
-                <Reveal key={benefit.title} delayMs={idx * 40}>
-                  <div className="flex h-full flex-col border-b border-r border-[#E2DDD3] bg-[#FAF8F4] p-7 transition-colors duration-200 hover:bg-[#F2EFE9]/60">
-                    <div className="flex h-10 w-10 items-center justify-center border border-[#B8862D]/50 bg-[#F2EFE9] text-[#8A631E]">
-                      <Icon className="h-5 w-5" />
+                <Reveal key={benefit.title} delayMs={idx * 35}>
+                  <div className="flex h-full flex-col border-b border-r border-[#E2DDD3] bg-[#FAF8F4] p-6 transition-colors duration-200 hover:bg-[#F2EFE9]/60">
+                    <div className="flex h-9 w-9 items-center justify-center border border-[#B8862D]/50 bg-[#F2EFE9] text-[#8A631E]">
+                      <Icon className="h-4 w-4" />
                     </div>
-                    <h3 className="mt-5 font-serif text-xl font-semibold text-[#14191F]">
+                    <h3 className="mt-4 font-serif text-lg font-semibold text-[#14191F]">
                       {benefit.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#525B66]">
+                    <p className="mt-1.5 text-sm leading-snug text-[#525B66]">
                       {benefit.description}
                     </p>
                   </div>
@@ -490,16 +464,16 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 8B — ONE-TO-ONE MEETINGS */}
-      <section id="one-to-one" className="scroll-mt-20 border-b border-[#E2DDD3] bg-[#F2EFE9] py-20 sm:py-24">
+      {/* SECTION 8B — NETWORKING & ONE-TO-ONE MEETINGS */}
+      <section id="networking" className="scroll-mt-20 border-b border-[#E2DDD3] bg-[#F2EFE9] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A631E]">
-                One-to-One Business Meetings
+                Networking
               </span>
               <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#14191F] sm:text-4xl">
-                One-to-One Meetings. Meaningful Business Connections.
+                Networking &amp; One-to-One Business Connections
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#525B66]">
                 JLF encourages meaningful one-to-one interactions among its members, helping
@@ -571,21 +545,17 @@ export function HomePage() {
       </section>
 
       {/* SECTION 9 — NETWORKING TIPS PREVIEW */}
-      <section className="border-b border-[#E2DDD3] bg-[#FAF8F4] py-20 sm:py-24">
+      <section className="border-b border-[#E2DDD3] bg-[#FAF8F4] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
+              <div>
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A631E]">
                   Knowledge &amp; Etiquette
                 </span>
-                <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#14191F] sm:text-4xl">
+                <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#14191F] sm:text-4xl">
                   Networking Tips for Business Leaders
                 </h2>
-                <p className="mt-3 text-base text-[#525B66]">
-                  Practical insights to help entrepreneurs communicate clearly, build trust, and
-                  give high-value referrals.
-                </p>
               </div>
               <Link
                 to="/networking-tips"
@@ -597,81 +567,24 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {previewArticles.map((article, idx) => (
-              <Reveal key={article.id} delayMs={idx * 60}>
-                <ArticleCard article={article} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 10 — FEATURED MEMBERS */}
-      <section className="border-b border-[#E2DDD3] bg-[#F2EFE9] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A631E]">
-                Member Spotlight
-              </span>
-              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#14191F] sm:text-4xl">
-                Featured Member Enterprises
-              </h2>
-              <p className="mt-3 text-base text-[#525B66]">
-                Highlighting established enterprises within Jhunjhunu Leaders Forum.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-12 space-y-8">
-            {featuredMembers.map((member, idx) => (
-              <Reveal key={member.id} delayMs={idx * 90}>
-                <article className="grid grid-cols-1 overflow-hidden border border-[#E2DDD3] bg-[#FAF8F4] lg:grid-cols-12">
-                  <div
-                    className={`aspect-[16/10] bg-[#14191F] lg:col-span-5 lg:aspect-auto ${
-                      idx % 2 === 1 ? 'lg:order-2' : ''
-                    }`}
-                  >
-                    {member.image && (
-                      <img
-                        src={member.image}
-                        alt={member.businessName}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                    )}
-                  </div>
-
-                  <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7">
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A631E]">
-                      {member.category}
-                    </span>
-                    <h3 className="mt-2 font-serif text-2xl font-semibold text-[#14191F] sm:text-3xl">
-                      {member.businessName}
-                    </h3>
-                    {member.memberName && (
-                      <p className="mt-1.5 text-sm font-medium text-[#525B66]">
-                        {member.memberName}
-                        {member.associatedLeadershipRole
-                          ? ` · ${member.associatedLeadershipRole}`
-                          : ''}
-                      </p>
-                    )}
-
-                    <p className="mt-4 text-sm leading-relaxed text-[#525B66] sm:text-base">
-                      {member.description}
-                    </p>
-
-                    <div className="mt-7">
-                      <Link
-                        to={`/members/${member.slug}`}
-                        className="inline-flex items-center gap-2 bg-[#14191F] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF8F4] transition-colors hover:bg-[#1B3B36]"
-                      >
-                        <span>Explore Business</span>
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    </div>
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {minimalTips.map((tip, idx) => (
+              <Reveal key={tip.slug} delayMs={idx * 60}>
+                <article className="group flex h-full flex-col border border-[#E2DDD3] bg-[#FAF8F4] p-6 transition-colors duration-200 hover:border-[#B8862D]">
+                  <h3 className="font-serif text-xl font-semibold text-[#14191F] transition-colors group-hover:text-[#8A631E]">
+                    <Link to={`/networking-tips/${tip.slug}`}>{tip.title}</Link>
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#525B66]">
+                    {tip.line}
+                  </p>
+                  <div className="mt-5 border-t border-[#E2DDD3] pt-3.5">
+                    <Link
+                      to={`/networking-tips/${tip.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#14191F] transition-colors hover:text-[#8A631E]"
+                    >
+                      <span>Read Guide</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </article>
               </Reveal>

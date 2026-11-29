@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Clock } from 'lucide-react';
+import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { networkingArticles } from '../data/articles';
 import { ArticleCard } from '../components/ArticleCard';
@@ -54,10 +54,6 @@ export function ArticleDetailPage() {
           <div className="mt-7 flex flex-wrap items-center gap-3 text-xs">
             <span className="border border-[#B8862D]/50 bg-[#F2EFE9] px-3 py-1 font-semibold uppercase tracking-[0.12em] text-[#8A631E]">
               {article.category}
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#525B66]">
-              <Clock className="h-3.5 w-3.5" />
-              {article.readTime}
             </span>
           </div>
 

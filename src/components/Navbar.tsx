@@ -12,8 +12,7 @@ const navItems: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/#about', hashTarget: 'about' },
   { label: 'Our Leadership', to: '/founders' },
-  { label: 'Core Team', to: '/core-team' },
-  { label: 'Networking & One-to-One Meetings', to: '/#one-to-one', hashTarget: 'one-to-one' },
+  { label: 'Networking', to: '/#networking', hashTarget: 'networking' },
   { label: 'Members', to: '/members' },
   { label: 'Contact Us', to: '/contact' },
 ];
