@@ -26,6 +26,7 @@ export interface MemberBusiness {
   logo?: string;
   image?: string;
   imagePosition?: string;
+  imageFit?: 'cover' | 'contain';
   featured?: boolean;
 }
 
@@ -58,7 +59,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Near Agarsen Circle, Bagar Road, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '7891297173', whatsapp: true }],
-    image: '/images/member-garment-care.jpg',
+    image: '/images/dhobilite-logo.jpg',
+    imageFit: 'contain',
     featured: true,
   },
   {
@@ -137,6 +139,8 @@ export const membersData: MemberBusiness[] = [
     ],
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '7976506553', whatsapp: true }],
+    image: '/images/RakhiJakhar(SRSalon).jpeg',
+    imagePosition: '50% 14%',
   },
   {
     id: 'member-shree-solar-innovation',
@@ -202,6 +206,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Near Panchdev Mandir, Bagad Road, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '8058350008', whatsapp: true }],
+    image: '/images/SumitPareek(ShreeTheInteriorFantasy).jpeg',
+    imagePosition: '50% 18%',
   },
   {
     id: 'member-vishal-enterprises',
@@ -282,6 +288,8 @@ export const membersData: MemberBusiness[] = [
     phoneNumbers: [{ number: '9928200225', whatsapp: true }],
     instagramHandle: '@bharat_lighthouse_',
     instagramUrl: 'https://www.instagram.com/bharat_lighthouse_/',
+    image: '/images/LokeshMeel(BharatLightHouse).jpeg',
+    imagePosition: '50% 24%',
   },
   {
     id: 'member-jamway-fincorp',
@@ -465,6 +473,8 @@ export const membersData: MemberBusiness[] = [
       { number: '9468746811', whatsapp: true },
       { number: '9828606811', whatsapp: true },
     ],
+    image: '/images/AnkitKumar(AntrikshPhotography).jpeg',
+    imagePosition: '50% 6%',
   },
   {
     id: 'member-bhavya-enterprises',
@@ -607,6 +617,8 @@ export const membersData: MemberBusiness[] = [
       { number: '9636930065', whatsapp: true },
       { number: '8879872487', whatsapp: true },
     ],
+    image: '/images/SaurabhTulsyan(SaurabhAgencies).jpeg',
+    imagePosition: '50% 16%',
   },
   {
     id: 'member-dinesh-bakery',
@@ -628,6 +640,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Jhunjhunu & Nawalgarh',
     location: 'Jhunjhunu & Nawalgarh',
     phoneNumbers: [{ number: '8302229996', whatsapp: true }],
+    image: '/images/VijaySaini(DineshBakery).jpeg',
+    imagePosition: '50% 4%',
   },
   {
     id: 'member-rk-store',

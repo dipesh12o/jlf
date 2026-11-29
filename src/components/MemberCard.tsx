@@ -29,14 +29,22 @@ export function MemberCard({ member }: MemberCardProps) {
   return (
     <article className="group flex h-full flex-col border border-[#E2DDD3] bg-[#FAF8F4] transition-all duration-300 hover:border-[#B8862D]/80 hover:shadow-[0_14px_34px_rgba(20,25,31,0.06)]">
       {/* Visual Header */}
-      <div className="relative aspect-[16/11] w-full overflow-hidden border-b border-[#E2DDD3] bg-[#14191F]">
+      <div
+        className={`relative aspect-[16/11] w-full overflow-hidden border-b border-[#E2DDD3] ${
+          member.imageFit === 'contain' ? 'bg-[#EAEAEA]' : 'bg-[#14191F]'
+        }`}
+      >
         {member.image ? (
           <img
             src={member.image}
             alt={member.businessName}
             loading="lazy"
             style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
+              member.imageFit === 'contain'
+                ? 'object-contain p-3 pb-8'
+                : 'object-cover object-top'
+            }`}
           />
         ) : (
           <div className="relative flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_top,#222A33_0%,#14191F_80%)] p-6 text-center">

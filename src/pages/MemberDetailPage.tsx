@@ -82,12 +82,18 @@ export function MemberDetailPage() {
             {/* Left: Visual & Contact Panel */}
             <div className="lg:col-span-5">
               {member.image ? (
-                <div className="overflow-hidden border border-[#E2DDD3] bg-[#14191F]">
+                <div
+                  className={`overflow-hidden border border-[#E2DDD3] ${
+                    member.imageFit === 'contain' ? 'bg-[#EAEAEA]' : 'bg-[#14191F]'
+                  }`}
+                >
                   <img
                     src={member.image}
                     alt={member.businessName}
                     style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
-                    className="aspect-[4/3] w-full object-cover object-top"
+                    className={`aspect-[4/3] w-full ${
+                      member.imageFit === 'contain' ? 'object-contain p-5' : 'object-cover object-top'
+                    }`}
                   />
                 </div>
               ) : (
