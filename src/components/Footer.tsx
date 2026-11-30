@@ -125,6 +125,22 @@ export function Footer() {
             Connect · Build Trust · Collaborate · Refer · Grow
           </p>
         </div>
+
+        <div className="mt-6 flex items-center justify-center border-t border-[#20262E] pt-5 text-center text-xs text-[#8C95A0]">
+          <p>
+            Designed &amp; Developed by{' '}
+            <a
+              href="https://wa.me/917742111581"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contact Dipesh Jangir on WhatsApp"
+              className="inline-flex items-center gap-1 font-medium text-[#D4A853] underline decoration-[#B8862D]/50 underline-offset-4 transition-colors hover:text-[#FAF8F4] hover:decoration-[#D4A853]"
+            >
+              <span>Dipesh Jangir</span>
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
