@@ -6,6 +6,7 @@ export interface HeroSlide {
   id: string;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
   badge: string;
   headline: string;
   description: string;
@@ -24,6 +25,7 @@ const heroSlides: HeroSlide[] = [
     id: 'slide-community',
     image: '/images/jlf-community.jpg',
     imageAlt: 'Members of Jhunjhunu Leaders Forum gathered together at a JLF community event',
+    imagePosition: '50% 35%',
     badge: 'Jhunjhunu Leaders Forum · Rajasthan',
     headline: 'Building Stronger Businesses Through Stronger Connections',
     description:
@@ -146,13 +148,14 @@ export function HeroSlider() {
           <div
             key={slide.id}
             aria-hidden={idx !== activeIndex}
-            className="relative min-h-[540px] w-full shrink-0 sm:min-h-[600px] lg:min-h-[640px]"
+            className="relative h-[calc(100svh-5rem)] min-h-[520px] w-full shrink-0"
           >
             {/* Background Image */}
             <img
               src={slide.image}
               alt={slide.imageAlt}
               loading={idx === 0 ? 'eager' : 'lazy'}
+              style={slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined}
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
 

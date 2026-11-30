@@ -63,9 +63,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Near Agarsen Circle, Bagar Road, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '7891297173', whatsapp: true }],
-    image: '/images/dhobilite-logo.jpg',
-    imageFit: 'contain',
-    imageBg: 'light',
+    image: '/images/PraveenJanu(Dhobilite).png',
+    imagePosition: '50% 10%',
     featured: true,
   },
   {
@@ -86,7 +85,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Behind Sonu Monu Complex, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '8094150075', whatsapp: true }],
-    image: '/images/member-jewellery.jpg',
+    image: '/images/AjayJangid(ShriNavrangJwellers).png',
+    imagePosition: '50% 12%',
     featured: true,
   },
   {
@@ -117,7 +117,8 @@ export const membersData: MemberBusiness[] = [
     phoneNumbers: [{ number: '8094521777', whatsapp: true }],
     instagramHandle: '@the_car_bath_jhunjhunu',
     instagramUrl: 'https://www.instagram.com/the_car_bath_jhunjhunu/',
-    image: '/images/member-car-detailing.jpg',
+    image: '/images/HemantJangir(CarBath).png',
+    imagePosition: '50% 10%',
     featured: true,
   },
   {
@@ -159,6 +160,8 @@ export const membersData: MemberBusiness[] = [
     address: 'Near Police Line, Jhunjhunu',
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '9166029222', whatsapp: true }],
+    image: '/images/AmitGodara(SolarInnovation).jpeg',
+    imagePosition: '50% 16%',
   },
   {
     id: 'member-rv-enterprise',
