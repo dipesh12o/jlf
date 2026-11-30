@@ -32,10 +32,13 @@ export function MembersPage() {
       const matchesQuery =
         !q ||
         m.businessName.toLowerCase().includes(q) ||
+        (m.additionalBusinesses &&
+          m.additionalBusinesses.some((b) => b.toLowerCase().includes(q))) ||
         (m.brandName && m.brandName.toLowerCase().includes(q)) ||
         (m.memberName && m.memberName.toLowerCase().includes(q)) ||
         (m.additionalMembers &&
           m.additionalMembers.some((name) => name.toLowerCase().includes(q))) ||
+        (m.profession && m.profession.toLowerCase().includes(q)) ||
         m.category.toLowerCase().includes(q) ||
         m.description.toLowerCase().includes(q) ||
         m.services.some((s) => s.toLowerCase().includes(q)) ||

@@ -31,7 +31,7 @@ export function MemberCard({ member }: MemberCardProps) {
       {/* Visual Header */}
       <div
         className={`relative aspect-[16/11] w-full overflow-hidden border-b border-[#E2DDD3] ${
-          member.imageFit === 'contain' ? 'bg-[#EAEAEA]' : 'bg-[#14191F]'
+          member.imageBg === 'light' ? 'bg-[#EAEAEA]' : 'bg-[#14191F]'
         }`}
       >
         {member.image ? (
@@ -42,7 +42,9 @@ export function MemberCard({ member }: MemberCardProps) {
             style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
             className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
               member.imageFit === 'contain'
-                ? 'object-contain p-3 pb-8'
+                ? member.imageBg === 'light'
+                  ? 'object-contain p-3 pb-8'
+                  : 'object-contain'
                 : 'object-cover object-top'
             }`}
           />

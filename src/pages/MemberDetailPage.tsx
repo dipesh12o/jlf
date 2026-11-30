@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Globe,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
@@ -62,6 +63,7 @@ export function MemberDetailPage() {
       member.address ||
       member.location ||
       member.phoneNumbers.length > 0 ||
+      member.email ||
       member.instagramUrl ||
       member.website
   );
@@ -84,7 +86,7 @@ export function MemberDetailPage() {
               {member.image ? (
                 <div
                   className={`overflow-hidden border border-[#E2DDD3] ${
-                    member.imageFit === 'contain' ? 'bg-[#EAEAEA]' : 'bg-[#14191F]'
+                    member.imageBg === 'light' ? 'bg-[#EAEAEA]' : 'bg-[#14191F]'
                   }`}
                 >
                   <img
@@ -92,7 +94,11 @@ export function MemberDetailPage() {
                     alt={member.businessName}
                     style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
                     className={`aspect-[4/3] w-full ${
-                      member.imageFit === 'contain' ? 'object-contain p-5' : 'object-cover object-top'
+                      member.imageFit === 'contain'
+                        ? member.imageBg === 'light'
+                          ? 'object-contain p-5'
+                          : 'object-contain'
+                        : 'object-cover object-top'
                     }`}
                   />
                 </div>
@@ -177,6 +183,25 @@ export function MemberDetailPage() {
                               </a>
                             </div>
                           ))}
+                        </dd>
+                      </div>
+                    </div>
+                  )}
+
+                  {member.email && (
+                    <div className="flex items-start gap-3">
+                      <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#B8862D]" />
+                      <div>
+                        <dt className="text-xs font-semibold uppercase tracking-wider text-[#525B66]">
+                          Email
+                        </dt>
+                        <dd className="mt-0.5">
+                          <a
+                            href={`mailto:${member.email}`}
+                            className="break-all font-medium text-[#14191F] hover:text-[#8A631E]"
+                          >
+                            {member.email}
+                          </a>
                         </dd>
                       </div>
                     </div>
@@ -303,12 +328,28 @@ export function MemberDetailPage() {
               )}
 
               {memberDisplay && (
-                <div className="mt-4 inline-flex items-center gap-2.5 border border-[#E2DDD3] bg-[#F2EFE9]/70 px-4 py-2 text-sm">
-                  <User className="h-4 w-4 text-[#B8862D]" />
+                <div className="mt-4 inline-flex flex-wrap items-center gap-2.5 border border-[#E2DDD3] bg-[#F2EFE9]/70 px-4 py-2 text-sm">
+                  <User className="h-4 w-4 shrink-0 text-[#B8862D]" />
                   <span className="font-semibold text-[#14191F]">{memberDisplay}</span>
-                  {member.associatedLeadershipRole && (
-                    <span className="text-[#525B66]">· {member.associatedLeadershipRole}</span>
+                  {(member.profession || member.associatedLeadershipRole) && (
+                    <span className="text-[#525B66]">
+                      · {member.profession ?? member.associatedLeadershipRole}
+                    </span>
                   )}
+                </div>
+              )}
+
+              {member.additionalBusinesses && member.additionalBusinesses.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {member.additionalBusinesses.map((biz) => (
+                    <span
+                      key={biz}
+                      className="inline-flex items-center gap-1.5 border border-[#E2DDD3] bg-white px-3 py-1 text-xs font-semibold text-[#14191F]"
+                    >
+                      <Building2 className="h-3.5 w-3.5 text-[#B8862D]" />
+                      {biz}
+                    </span>
+                  ))}
                 </div>
               )}
 

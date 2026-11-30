@@ -8,9 +8,11 @@ export interface MemberBusiness {
   id: string;
   slug: string;
   businessName: string;
+  additionalBusinesses?: string[];
   brandName?: string;
   memberName?: string;
   additionalMembers?: string[];
+  profession?: string;
   associatedLeadershipRole?: 'Founder — JLF' | 'Co-Founder — JLF';
   category: string;
   description: string;
@@ -20,6 +22,7 @@ export interface MemberBusiness {
   branches?: string[];
   location?: string;
   phoneNumbers: MemberPhone[];
+  email?: string;
   instagramHandle?: string;
   instagramUrl?: string;
   website?: string;
@@ -27,6 +30,7 @@ export interface MemberBusiness {
   image?: string;
   imagePosition?: string;
   imageFit?: 'cover' | 'contain';
+  imageBg?: 'dark' | 'light';
   featured?: boolean;
 }
 
@@ -61,6 +65,7 @@ export const membersData: MemberBusiness[] = [
     phoneNumbers: [{ number: '7891297173', whatsapp: true }],
     image: '/images/dhobilite-logo.jpg',
     imageFit: 'contain',
+    imageBg: 'light',
     featured: true,
   },
   {
@@ -271,7 +276,7 @@ export const membersData: MemberBusiness[] = [
     instagramHandle: '@bharat_lighthouse_',
     instagramUrl: 'https://www.instagram.com/bharat_lighthouse_/',
     image: '/images/LokeshMeel(BharatLightHouse).jpeg',
-    imagePosition: '50% 24%',
+    imagePosition: '50% 34%',
   },
   {
     id: 'member-jamway-fincorp',
@@ -355,7 +360,7 @@ export const membersData: MemberBusiness[] = [
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '6399935393', whatsapp: true }],
     image: '/images/SachinKhedar(HanuInsuranceBroking).jpeg',
-    imagePosition: '50% 26%',
+    imagePosition: '50% 36%',
   },
   {
     id: 'member-shri-govindam',
@@ -405,7 +410,7 @@ export const membersData: MemberBusiness[] = [
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '8107251503', whatsapp: true }],
     image: '/images/ManishSaini(SMB&Sons).jpeg',
-    imagePosition: '50% 22%',
+    imagePosition: '50% 28%',
   },
   {
     id: 'member-tylofast',
@@ -495,7 +500,7 @@ export const membersData: MemberBusiness[] = [
     location: 'Jhunjhunu, Rajasthan',
     phoneNumbers: [{ number: '8005652755', whatsapp: true }],
     image: '/images/DineshKumarSaini(BhavyaEnterprises).jpeg',
-    imagePosition: '50% 34%',
+    imagePosition: '50% 45%',
   },
   {
     id: 'member-dr-pachar-skin-clinic',
@@ -699,6 +704,282 @@ export const membersData: MemberBusiness[] = [
       { label: 'Mrs. Sangita', number: '9116906935', whatsapp: true },
     ],
     image: '/images/RavindraSingh(JiyaCreations).jpeg',
+  },
+  {
+    id: 'member-shiva-infra',
+    slug: 'shiva-infra',
+    businessName: 'Shiva Infra',
+    memberName: 'CA Shubham Dhukia',
+    category: 'Fly Ash Bricks, Blocks & Interlocks',
+    description:
+      'Shiva Infra provides construction materials including fly ash bricks, blocks, and interlocking solutions, focusing on durable construction products and innovative designs.',
+    services: [
+      'Fly Ash Bricks Manufacturing',
+      'Concrete Blocks',
+      'Interlocking Pavers & Blocks',
+      'Advanced Manufacturing Machinery',
+      'Exclusive Interlock Designs',
+    ],
+    address: 'Near Navrang Aashiyana, RIICO',
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '94378-66666', whatsapp: true }],
+    image: '/images/ShubhamDhukia(ShivaInfra).png',
+    imagePosition: '50% 10%',
+  },
+  {
+    id: 'member-queens-boutique',
+    slug: 'queens-boutique',
+    businessName: "Queen's Boutique",
+    memberName: 'Nikita',
+    category: 'Fashion Boutique / Clothing Rental',
+    description:
+      "Queen's Boutique offers fashionable ethnic wear including suits, sarees, lehengas, and odhnis, with rental options for selected outfits, focusing on stylish designs and occasion wear.",
+    services: [
+      'Suits',
+      'Sarees',
+      'Lehenga',
+      'Odhni',
+      'Lehenga Rental',
+      'Odhni Rental',
+      'New Shoot Collections',
+      'Occasion & Ethnic Wear',
+    ],
+    address: 'Isherwal Height, Near Sunil Book Depot, Mandava Mod, Jhunjhunu',
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '7014597173', whatsapp: true }],
+    image: '/images/Nikita(QueensBoutique).jpeg',
+    imagePosition: '50% 12%',
+  },
+  {
+    id: 'member-kk-hardware',
+    slug: 'kk-hardware',
+    businessName: 'K.K. Hardware',
+    memberName: 'Krishan Kumar',
+    profession: 'INGCO Power Tools Rajasthan Service Centre',
+    category: 'Hardware, Hand Tools, Power Tools & Machinery',
+    description:
+      'K.K. Hardware supplies a wide range of hand tools, power tools, gardening equipment, welding machines, and construction machinery, along with product support and service for power tools.',
+    services: [
+      'Hand Tools',
+      'Power Tools',
+      'Welding Machines',
+      'Gardening Machines',
+      'Building & Construction Machinery',
+      'Lawn Mowers & Hedge Trimmers',
+      'Chain Saws',
+      'Concrete Mixers & Plate Compactors',
+      'Jackhammers',
+      'INGCO Power Tools Service Centre',
+    ],
+    brandsCarried: 'INGCO, TATA Agrico, FREEMANS, FALCON, METRO, PROGEN',
+    address: 'Road No. 3, Opposite Reliance Petrol Pump, Jhunjhunu, Rajasthan',
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '93522 55303', whatsapp: true }],
+    email: 'kkhardwarehardware@gmail.com',
+    image: '/images/KrishanKumar(KKHardware).jpeg',
+    imagePosition: '50% 24%',
+  },
+  {
+    id: 'member-urban-enterprises',
+    slug: 'urban-enterprises',
+    businessName: 'Urban Enterprises',
+    memberName: 'Vanshit Fatehpuria',
+    profession: 'Authorized Bharatgas (BPCL) LPG Distributor',
+    category: 'LPG Gas Distributor',
+    description:
+      'Urban Enterprises is an authorized Bharat Petroleum Corporation Limited (Bharatgas) LPG distributor offering domestic, commercial, and industrial LPG supply with reliable delivery and customer support.',
+    services: [
+      'Domestic LPG Cylinder Supply',
+      'Commercial LPG Supply',
+      'Industrial LPG Supply',
+      'Timely Delivery',
+      'Refill Booking Support',
+      'Customer Support',
+    ],
+    branches: [
+      'Main Location: G-01, Jivem House, Opposite Gadia Bhawan, Modi Road, Jhunjhunu, Rajasthan – 333001',
+      'Branch: Aashiana Manglam & Aashiana Utsav, Kalwar Road, Manchwa, Jaipur – 302012',
+    ],
+    location: 'Jhunjhunu & Jaipur, Rajasthan',
+    phoneNumbers: [{ number: '88821 28799', whatsapp: true }],
+    email: 'urbanbharatgas@gmail.com',
+    image: '/images/VanshitFatehpuria(UrbanEnterprises).png',
+    imagePosition: '50% 10%',
+  },
+  {
+    id: 'member-mittal-furniture-electronics',
+    slug: 'mittal-furniture-and-electronics',
+    businessName: 'Mittal Furniture and Electronics',
+    memberName: 'Nitin Gupta',
+    category: 'Furniture, Electronics, Home Appliances & Steel Utensils',
+    description:
+      'Mittal Furniture and Electronics offers furniture, electronics, home appliances, and steel utensils under one roof, providing customers with a wide range of household products and furnishing solutions.',
+    services: [
+      'Sofa Sets, Beds, Wardrobes & Dining Tables',
+      'LED TVs, Home Theatres & Sound Systems',
+      'Refrigerators & Washing Machines',
+      'Air Coolers & Small Appliances',
+      'Thali Sets, Cookware & Storage Boxes',
+      'Glassware & Steel Utensils',
+    ],
+    address: 'Near Road No. 2, Station Road, Kabadi Market, Jhunjhunu, Rajasthan',
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [],
+    image: '/images/NitinnGupta(MittalEnterprises).jpeg',
+    imagePosition: '50% 18%',
+  },
+  {
+    id: 'member-dr-amit-choudhary',
+    slug: 'dr-annushri-diagnostics-dr-amit-choudhary',
+    businessName: 'Dr. Annushri Diagnostics',
+    memberName: 'Dr. Amit Choudhary',
+    profession: 'Director · General and Laparoscopic Surgeon',
+    category: 'Medical / Diagnostic Services',
+    description:
+      'Dr. Amit Choudhary serves as Director at Dr. Annushri Diagnostics in Jhunjhunu and specializes as a General and Laparoscopic Surgeon.',
+    services: [
+      'Diagnostic Services',
+      'General Surgery Consultation',
+      'Laparoscopic Surgery',
+    ],
+    address: 'Road No. 1, Jhunjhunu',
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [],
+    image: '/images/DrAmitChoudary(GeneralAndLaparoscopicSurgeon).jpeg',
+    imagePosition: '50% 14%',
+  },
+  {
+    id: 'member-poonia-hospital',
+    slug: 'poonia-hospital',
+    businessName: 'Poonia Hospital',
+    memberName: 'Dr. Pankaj Poonia',
+    profession: 'MS Orthopaedics',
+    category: 'Healthcare / Orthopaedics',
+    description:
+      'Poonia Hospital provides healthcare services in Jhunjhunu with a focus on orthopaedic care and musculoskeletal conditions.',
+    services: [
+      'Orthopaedic Consultation',
+      'Musculoskeletal Care',
+      'Healthcare Services',
+    ],
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '9521177066', whatsapp: true }],
+    image: '/images/DrPankajPoonia(MsOrthopaedic).jpeg',
+    imagePosition: '50% 24%',
+  },
+  {
+    id: 'member-vedanta-girls-hostel',
+    slug: 'vedanta-girls-hostel',
+    businessName: 'Vedanta Girls Hostel',
+    memberName: 'Shashi Nunia',
+    category: 'Hostel / Accommodation',
+    description:
+      'Vedanta Girls Hostel provides accommodation facilities for girls and students in Jhunjhunu, offering a dedicated hostel environment.',
+    services: ['Girls Accommodation', 'Student Hostel Facility'],
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '9462006300', whatsapp: true }],
+    image: '/images/ShashiNunia(VedantaGirlsHostel).jpeg',
+    imagePosition: '50% 18%',
+  },
+  {
+    id: 'member-suman-hospital-dr-pooja',
+    slug: 'suman-hospital-dr-pooja-choudhary',
+    businessName: 'Suman Hospital',
+    memberName: 'Dr. Pooja Choudhary',
+    profession: 'MS Obstetrics & Gynaecology',
+    category: 'Healthcare / Obstetrics & Gynaecology',
+    description:
+      "Dr. Pooja Choudhary is associated with Suman Hospital and specializes in obstetrics and gynaecology, providing women's healthcare services.",
+    services: [
+      'Obstetrics Care',
+      'Gynaecology Consultation',
+      "Women's Healthcare Services",
+    ],
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '9530478307', whatsapp: true }],
+    image: '/images/DrPoojaChoudary(MSObs&Gyn).jpeg',
+    imagePosition: '50% 12%',
+  },
+  {
+    id: 'member-suman-hospital-dr-rahul',
+    slug: 'suman-hospital-dr-rahul-suman',
+    businessName: 'Suman Hospital',
+    memberName: 'Dr. Rahul Suman',
+    profession: 'MD General Medicine',
+    category: 'Healthcare / General Medicine',
+    description:
+      'Dr. Rahul Suman is associated with Suman Hospital and specializes in general medicine and medical consultation.',
+    services: ['General Medicine', 'Medical Consultation'],
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '9829409994', whatsapp: true }],
+    image: '/images/DrRahul(MDGeneral).jpeg',
+    imagePosition: '50% 16%',
+  },
+  {
+    id: 'member-urology-practice-dr-suresh',
+    slug: 'urology-practice-dr-suresh-rulaniya',
+    businessName: 'Urology Practice – Jhunjhunu',
+    memberName: 'Dr. Suresh Rulaniya',
+    profession: 'Urologist',
+    category: 'Healthcare / Urology',
+    description:
+      'Dr. Suresh Rulaniya provides urology-related medical consultation and care in Jhunjhunu.',
+    services: ['Urology Consultation', 'Urological Medical Care'],
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '8450019194', whatsapp: true }],
+    image: '/images/DrSureshRulniya(Urologist).jpeg',
+    imagePosition: '50% 14%',
+  },
+  {
+    id: 'member-resonance-jhunjhunu',
+    slug: 'resonance-jhunjhunu-study-centre',
+    businessName: 'Resonance Jhunjhunu Study Centre',
+    memberName: 'Vinay Kumar Chahar',
+    category: 'Education / Coaching / Competitive Exam Preparation',
+    description:
+      'Resonance Jhunjhunu Study Centre provides academic coaching and educational preparation services for students.',
+    services: ['Academic Coaching', 'Competitive Exam Preparation'],
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '9116768390', whatsapp: true }],
+    image: '/images/VinayKumarChahar(ResonanceJhunjhunuStudy).jpeg',
+    imagePosition: '50% 10%',
+  },
+  {
+    id: 'member-kumawat-trading-and-cnc',
+    slug: 'kumawat-trading-company-and-kumawat-cnc-arts',
+    businessName: 'Kumawat Trading Company & Kumawat CNC Arts',
+    additionalBusinesses: ['Kumawat Trading Company', 'Kumawat CNC Arts'],
+    memberName: 'Gaurav Kumawat',
+    category: 'Trading / CNC Design & Manufacturing',
+    description:
+      'Kumawat Trading Company and Kumawat CNC Arts are associated with trading services and CNC-based artistic and design work.',
+    services: [
+      'Trading Services (Kumawat Trading Company)',
+      'CNC Design & Artistic Work (Kumawat CNC Arts)',
+      'CNC Manufacturing',
+    ],
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [
+      { number: '8386979194', whatsapp: true },
+      { number: '9414213433', whatsapp: true },
+    ],
+    image: '/images/GauravKumawat(KumawatTradingCompany).jpeg',
+    imagePosition: '50% 22%',
+  },
+  {
+    id: 'member-ngd-dance-studio',
+    slug: 'ngd-dance-studio',
+    businessName: 'NGD Dance Studio',
+    memberName: 'Mukesh Dulgach',
+    profession: 'Founder',
+    category: 'Dance Studio & Performing Arts',
+    description:
+      'NGD Dance Studio provides dance training, choreography, and performing arts instruction in Jhunjhunu.',
+    services: ['Dance Training', 'Choreography', 'Performing Arts Classes'],
+    location: 'Jhunjhunu, Rajasthan',
+    phoneNumbers: [{ number: '8233277587', whatsapp: true }],
+    image: '/images/MukeshDulgach(NGDDanceStudio).jpeg',
+    imagePosition: '50% 14%',
   },
 ];
 
