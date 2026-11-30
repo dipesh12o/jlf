@@ -148,7 +148,7 @@ export function HeroSlider() {
           <div
             key={slide.id}
             aria-hidden={idx !== activeIndex}
-            className="relative h-[calc(100svh-5rem)] min-h-[520px] w-full shrink-0"
+            className="relative min-h-[540px] w-full shrink-0 sm:min-h-[600px] lg:min-h-[640px]"
           >
             {/* Background Image */}
             <img
