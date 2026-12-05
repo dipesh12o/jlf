@@ -57,13 +57,13 @@ export function EventsSection({
           {eventsData.map((event, idx) => (
             <Reveal key={event.id} delayMs={idx * 70}>
               <article className="group flex h-full flex-col overflow-hidden border border-[#E2DDD3] bg-[#FAF8F4] transition-all duration-300 hover:border-[#B8862D] hover:shadow-[0_14px_34px_rgba(20,25,31,0.06)]">
-                {/* Event Image / Poster — full image preserved without cropping or distortion */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#E2DDD3] bg-[#14191F]">
+                {/* Event Image / Poster */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#E2DDD3] bg-[#FAF8F4]">
                   <img
                     src={event.image}
                     alt={event.imageAlt}
                     loading="lazy"
-                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
 

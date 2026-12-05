@@ -16,7 +16,7 @@ export interface JlfEvent {
 export const eventsData: JlfEvent[] = [
   {
     id: 'event-jlf-grand-launch',
-    title: 'JLF Grand Launch Celebration',
+    title: 'Kesariya Raas Dandiya Night',
     date: '11 & 12 October 2026',
     venue: 'Modi World School, Samaspur Road, Jhunjhunu',
     specialGuest: 'Renuka Pawar',
@@ -28,8 +28,20 @@ export const eventsData: JlfEvent[] = [
     imageAlt: 'JLF Grand Launch Celebration — Kesariya Ras stage with JLF members',
   },
   {
+    id: 'event-tiranga-rally',
+    title: 'Tiranga Rally',
+    date: '15 August 2026',
+    venue: 'Shaheed Smarak, Jhunjhunu',
+    description: [
+      'Ek Jhunjhunu, Ek Soch, Ek Bharat — JLF members and their families gathered at Shaheed Smarak, Jhunjhunu on Independence Day for the Tiranga Rally.',
+      'Celebrating unity, respect, responsibility, and nation first — Hum Sab, Ek Tiranga.',
+    ],
+    image: '/images/TirangaRally.jpg',
+    imageAlt: 'JLF Tiranga Rally — members and families gathered at Shaheed Smarak, Jhunjhunu',
+  },
+  {
     id: 'event-blood-donation-camp',
-    title: 'JLF Blood Donation Camp',
+    title: 'Blood Donation Camp',
     date: 'Sunday, 19 July 2026',
     time: '10:00 AM – 5:00 PM',
     venue: 'Bachpan Hospital, Jhunjhunu',
@@ -41,7 +53,7 @@ export const eventsData: JlfEvent[] = [
   },
   {
     id: 'event-yoga-day-celebration',
-    title: 'JLF Yoga Day Celebration',
+    title: 'Yoga Day Celebration',
     description: [
       'JLF celebrated the spirit of health, wellness, and togetherness through a Yoga Day event. Members came together to promote the importance of yoga, physical fitness, mental well-being, and a healthier lifestyle.',
     ],
