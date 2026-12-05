@@ -6,7 +6,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#2A313A] bg-[#14191F] pb-16 text-[#FAF8F4] md:pb-0">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pb-5 pt-14 sm:px-6 sm:pb-6 sm:pt-16 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Organization Summary */}
           <div className="lg:col-span-5">
@@ -122,7 +122,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#262D36] pt-8 text-xs text-[#8C95A0] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#262D36] pt-6 text-xs text-[#8C95A0] sm:flex-row sm:items-center">
           <p>
             © {currentYear} JLF — Jhunjhunu Leaders Forum. All rights reserved.
           </p>
@@ -131,7 +131,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="mt-6 flex items-center justify-center border-t border-[#20262E] pt-5 text-center text-xs text-[#8C95A0]">
+        <div className="mt-4 flex items-center justify-center border-t border-[#20262E] pt-4 text-center text-xs text-[#8C95A0]">
           <p>
             Designed &amp; Developed by{' '}
             <a
