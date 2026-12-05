@@ -18,22 +18,6 @@ export function FoundersPage() {
 
   return (
     <div>
-      {/* Editorial Header */}
-      <section className="border-b border-[#E2DDD3] bg-[#F2EFE9] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A631E]">
-            Leadership &amp; Stewardship
-          </span>
-          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-[#14191F] sm:text-5xl">
-            Our Founders
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#525B66] sm:text-lg">
-            Jhunjhunu Leaders Forum was established to unite Jhunjhunu&apos;s entrepreneurs under a
-            shared commitment to trust, collaboration, and collective business growth.
-          </p>
-        </div>
-      </section>
-
       {/* Founder Spotlight */}
       {founder && (
         <section className="border-b border-[#E2DDD3] bg-[#FAF8F4] py-16 sm:py-20">

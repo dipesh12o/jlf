@@ -86,6 +86,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/events" className="transition-colors hover:text-[#FAF8F4]">
+                    Events &amp; Activities
+                  </Link>
+                </li>
+                <li>
                   <Link to="/networking-tips" className="transition-colors hover:text-[#FAF8F4]">
                     Networking Tips
                   </Link>

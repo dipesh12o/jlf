@@ -25,6 +25,7 @@ import { Reveal } from '../components/Reveal';
 import { StatCounter } from '../components/StatCounter';
 import { FounderCard } from '../components/FounderCard';
 import { TestimonialsSection } from '../components/TestimonialsSection';
+import { EventsSection } from '../components/EventsSection';
 import { CtaSection } from '../components/CtaSection';
 
 const whyJlfBenefits = [
@@ -592,6 +593,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* SECTION 10 — EVENTS & ACTIVITIES */}
+      <EventsSection showViewAll />
 
       {/* SECTION 11 — TESTIMONIALS (Hidden until real member testimonials are provided) */}
       <TestimonialsSection />

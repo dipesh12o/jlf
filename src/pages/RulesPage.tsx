@@ -83,22 +83,6 @@ export function RulesPage() {
 
   return (
     <div>
-      {/* Editorial Header */}
-      <section className="border-b border-[#E2DDD3] bg-[#F2EFE9] py-16 sm:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A631E]">
-            Community Governance
-          </span>
-          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-[#14191F] sm:text-5xl">
-            JLF Rules &amp; Regulations
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#525B66] sm:text-lg">
-            Official community guidelines established to maintain trust, mutual respect, equal
-            participation, and high service standards across Jhunjhunu Leaders Forum.
-          </p>
-        </div>
-      </section>
-
       {/* Rules 1 to 6 */}
       <section className="border-b border-[#E2DDD3] bg-[#FAF8F4] py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
