@@ -7,6 +7,7 @@ export interface HeroSlide {
   image: string;
   imageAlt: string;
   imagePosition?: string;
+  isLogoFeature?: boolean;
   badge: string;
   headline: string;
   description: string;
@@ -23,9 +24,9 @@ export interface HeroSlide {
 const heroSlides: HeroSlide[] = [
   {
     id: 'slide-community',
-    image: '/images/jlf-community.jpg',
-    imageAlt: 'Members of Jhunjhunu Leaders Forum gathered together at a JLF community event',
-    imagePosition: '50% 35%',
+    image: '/images/jlf-meeting-hero.jpg',
+    imageAlt: 'Members of Jhunjhunu Leaders Forum gathered at a JLF business networking meeting',
+    imagePosition: '50% 55%',
     badge: 'Jhunjhunu Leaders Forum · Rajasthan',
     headline: 'Building Stronger Businesses Through Stronger Connections',
     description:
@@ -150,69 +151,106 @@ export function HeroSlider() {
             aria-hidden={idx !== activeIndex}
             className="relative min-h-[540px] w-full shrink-0 sm:min-h-[600px] lg:min-h-[640px]"
           >
-            {/* Background Image */}
-            <img
-              src={slide.image}
-              alt={slide.imageAlt}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              style={slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined}
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
+            {slide.isLogoFeature ? (
+              <>
+                {/* Rich Editorial Background for Official Logo Slide */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-br from-[#14191F] via-[#1B232D] to-[#11161C]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(184,134,45,0.14),transparent_55%)]"
+                />
+              </>
+            ) : (
+              <>
+                {/* Background Image */}
+                <img
+                  src={slide.image}
+                  alt={slide.imageAlt}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  style={slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined}
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
 
-            {/* Readability Scrim */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#14191F]/90 via-[#14191F]/70 to-[#14191F]/35"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#14191F]/80 via-transparent to-[#14191F]/30"
-            />
+                {/* Readability Scrim */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-r from-[#14191F]/90 via-[#14191F]/70 to-[#14191F]/35"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#14191F]/80 via-transparent to-[#14191F]/30"
+                />
+              </>
+            )}
 
             {/* Slide Content */}
-            <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2.5 border border-[#B8862D]/60 bg-[#14191F]/75 px-3.5 py-1.5 backdrop-blur-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#D4A853]" />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4A853]">
-                    {slide.badge}
-                  </span>
-                </div>
+            <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
+              <div
+                className={
+                  slide.isLogoFeature
+                    ? 'grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12'
+                    : 'w-full'
+                }
+              >
+                <div className={slide.isLogoFeature ? 'max-w-2xl lg:col-span-7' : 'max-w-2xl'}>
+                  <div className="inline-flex items-center gap-2.5 border border-[#B8862D]/60 bg-[#14191F]/75 px-3.5 py-1.5 backdrop-blur-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D4A853]" />
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4A853]">
+                      {slide.badge}
+                    </span>
+                  </div>
 
-                {idx === 0 ? (
-                  <h1 className="mt-6 font-serif text-3xl font-semibold leading-[1.14] tracking-tight text-[#FAF8F4] sm:text-5xl lg:text-[3.25rem]">
-                    {slide.headline}
-                  </h1>
-                ) : (
-                  <h2 className="mt-6 font-serif text-3xl font-semibold leading-[1.14] tracking-tight text-[#FAF8F4] sm:text-5xl lg:text-[3.25rem]">
-                    {slide.headline}
-                  </h2>
-                )}
-
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E2E6EB] sm:text-lg">
-                  {slide.description}
-                </p>
-
-                <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-                  <Link
-                    to={slide.primaryCta.to}
-                    tabIndex={idx === activeIndex ? 0 : -1}
-                    className="inline-flex items-center justify-center gap-2 bg-[#B8862D] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#14191F] transition-colors hover:bg-[#D4A853]"
-                  >
-                    <span>{slide.primaryCta.label}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-
-                  {slide.secondaryCta && (
-                    <Link
-                      to={slide.secondaryCta.to}
-                      tabIndex={idx === activeIndex ? 0 : -1}
-                      className="inline-flex items-center justify-center border border-[#FAF8F4]/50 bg-[#14191F]/40 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F4] backdrop-blur-sm transition-colors hover:border-[#D4A853] hover:text-[#D4A853]"
-                    >
-                      {slide.secondaryCta.label}
-                    </Link>
+                  {idx === 0 ? (
+                    <h1 className="mt-6 font-serif text-3xl font-semibold leading-[1.14] tracking-tight text-[#FAF8F4] sm:text-5xl lg:text-[3.25rem]">
+                      {slide.headline}
+                    </h1>
+                  ) : (
+                    <h2 className="mt-6 font-serif text-3xl font-semibold leading-[1.14] tracking-tight text-[#FAF8F4] sm:text-5xl lg:text-[3.25rem]">
+                      {slide.headline}
+                    </h2>
                   )}
+
+                  <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E2E6EB] sm:text-lg">
+                    {slide.description}
+                  </p>
+
+                  <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+                    <Link
+                      to={slide.primaryCta.to}
+                      tabIndex={idx === activeIndex ? 0 : -1}
+                      className="inline-flex items-center justify-center gap-2 bg-[#B8862D] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#14191F] transition-colors hover:bg-[#D4A853]"
+                    >
+                      <span>{slide.primaryCta.label}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+
+                    {slide.secondaryCta && (
+                      <Link
+                        to={slide.secondaryCta.to}
+                        tabIndex={idx === activeIndex ? 0 : -1}
+                        className="inline-flex items-center justify-center border border-[#FAF8F4]/50 bg-[#14191F]/40 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F4] backdrop-blur-sm transition-colors hover:border-[#D4A853] hover:text-[#D4A853]"
+                      >
+                        {slide.secondaryCta.label}
+                      </Link>
+                    )}
+                  </div>
                 </div>
+
+                {slide.isLogoFeature && (
+                  <div className="flex justify-center lg:col-span-5 lg:justify-end">
+                    <div className="relative aspect-[573/510] w-full max-w-[340px] overflow-hidden border border-[#B8862D]/50 bg-[#FAF8F4] shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:max-w-[400px] lg:max-w-none">
+                      <img
+                        src={slide.image}
+                        alt={slide.imageAlt}
+                        loading="eager"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
